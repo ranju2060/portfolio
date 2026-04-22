@@ -1,0 +1,48 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumino Dashboard</title>
+    <link rel="stylesheet" href="{% static 'dashboard/css/dashboard.css' %}">
+</head>
+<body>
+    {% block content %}
+
+    <div class="logout-container">
+        <span>Hello, {{ request.user.username }}!</span>
+        <a href="{% url 'logout' %}" class="logout-btn">Logout</a>
+    </div>
+
+    <section class="center-section">
+        <div class="center-logo">
+            <img src="{% static 'dashboard/images/first.png' %}" alt="Lumino Logo" class="logo-img">
+            <h1>Lumino</h1>
+        </div>
+
+        <p class="tagline">Keep learning, stay curious, and shine bright every day!</p>
+
+        <div class="buttons">
+            <a href="{% url 'start_test' %}" class="btn-primary">Start Test</a>
+            <a href="{% url 'progress_page' %}" class="btn-secondary">View Progress</a>
+        </div>
+    </section>
+
+    <section class="down-section">
+        <div class="down-text">
+            <h2>Practice Makes Perfect!</h2>
+            <p>
+                Test your skills with interactive MCQs and track your progress at your own pace. 
+                Challenge yourself daily, celebrate every achievement, and learn from every mistake. 
+                Stay curious, keep exploring, and let learning be your superpower.
+            </p>
+        </div>
+        <div class="down-image">
+            <img src="{% static 'dashboard/images/second.png' %}" alt="Learning" class="down-img">
+        </div>
+    </section>
+
+    {% endblock %}
+</body>
+</html>

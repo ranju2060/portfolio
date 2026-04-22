@@ -1,0 +1,176 @@
+{
+  "MP": {
+    "medium": [
+      {
+        "question": "Which method is used to save data persistently in Android?",
+        "options": ["SharedPreferences", "Intent", "Toast", "Bundle"],
+        "answer": "SharedPreferences",
+        "explanation": "SharedPreferences allows storing key-value pairs persistently on the device."
+      },
+      {
+        "question": "Which component is responsible for receiving broadcast messages in Android?",
+        "options": ["BroadcastReceiver", "Service", "Activity", "Intent"],
+        "answer": "BroadcastReceiver",
+        "explanation": "BroadcastReceiver listens for system-wide or app-specific broadcast events."
+      }
+    ],
+    "hard": [
+      {
+        "question": "Which Android component is responsible for running tasks in the background even if the app is closed?",
+        "options": ["Service", "Intent", "Activity", "BroadcastReceiver"],
+        "answer": "Service",
+        "explanation": "A Service can run background tasks independent of the app's UI, even if the app is closed."
+      },
+      {
+        "question": "Which method is used to cancel a pending notification in Android?",
+        "options": ["cancel()", "remove()", "dismiss()", "stop()"],
+        "answer": "cancel()",
+        "explanation": "NotificationManager.cancel() removes a notification previously issued."
+      },
+      {
+        "question": "Which class is used for parsing XML in Android efficiently?",
+        "options": ["SAXParser", "DocumentBuilder", "XMLReader", "DOMParser"],
+        "answer": "SAXParser",
+        "explanation": "SAXParser is efficient for parsing large XML files sequentially without loading entire XML into memory."
+      }
+    ]
+  },
+  "NP": {
+    "medium": [
+      {
+        "question": "What is the purpose of DatagramSocket in Java?",
+        "options": ["TCP communication", "UDP communication", "HTTP requests", "File I/O"],
+        "answer": "UDP communication",
+        "explanation": "DatagramSocket is used to send and receive UDP packets."
+      },
+      {
+        "question": "Which method of InetAddress checks if the address is reachable?",
+        "options": ["isReachable()", "getHostAddress()", "getLocalHost()", "toString()"],
+        "answer": "isReachable()",
+        "explanation": "isReachable() sends a ping-like message to verify if the host is reachable."
+      }
+    ],
+    "hard": [
+      {
+        "question": "Which method in DatagramSocket sets a timeout for receiving packets?",
+        "options": ["setSoTimeout()", "setTimeout()", "setReceive()", "setPacketTimeout()"],
+        "answer": "setSoTimeout()",
+        "explanation": "setSoTimeout() specifies the maximum time a receive() call will block."
+      },
+      {
+        "question": "Which Java class is used to get local host IP address?",
+        "options": ["InetAddress.getLocalHost()", "InetAddress.getHostAddress()", "InetAddress.getByName()", "InetAddress.getLoopbackAddress()"],
+        "answer": "InetAddress.getLocalHost()",
+        "explanation": "getLocalHost() returns the address of the local machine."
+      },
+      {
+        "question": "Which method in Socket class closes the socket and releases resources?",
+        "options": ["close()", "shutdown()", "disconnect()", "release()"],
+        "answer": "close()",
+        "explanation": "close() closes the socket connection and releases associated resources."
+      }
+    ]
+  },
+  "AJP": {
+    "medium": [
+      {
+        "question": "Which method is used to read a file line by line in Java?",
+        "options": ["readLine()", "read()", "getLine()", "readText()"],
+        "answer": "readLine()",
+        "explanation": "BufferedReader.readLine() reads text line by line from an input stream."
+      },
+      {
+        "question": "What is the purpose of the synchronized keyword?",
+        "options": ["Multithreading safety", "File I/O", "Database connection", "Exception handling"],
+        "answer": "Multithreading safety",
+        "explanation": "synchronized ensures that only one thread can access a block of code at a time."
+      }
+    ],
+    "hard": [
+      {
+        "question": "Which JDBC driver type converts JDBC calls into database-specific calls using native API?",
+        "options": ["Type 1", "Type 2", "Type 3", "Type 4"],
+        "answer": "Type 2",
+        "explanation": "Type 2 drivers convert JDBC calls into native database API calls using client-side libraries."
+      },
+      {
+        "question": "Which JSP implicit object is used to write response data to the client?",
+        "options": ["out", "request", "response", "session"],
+        "answer": "out",
+        "explanation": "The 'out' object in JSP is a JspWriter used to send content to the client."
+      },
+      {
+        "question": "Which method in ServletConfig retrieves initialization parameters?",
+        "options": ["getInitParameter()", "getParameter()", "getParameterValues()", "getConfigParam()"],
+        "answer": "getInitParameter()",
+        "explanation": "getInitParameter() fetches initialization parameters defined in web.xml for a specific servlet."
+      }
+    ]
+  },
+  "DS": {
+    "medium": [
+      {
+        "question": "In distributed systems, what is the main challenge?",
+        "options": ["Synchronization", "Concurrency", "Fault tolerance", "All of the above"],
+        "answer": "All of the above",
+        "explanation": "Distributed systems must handle synchronization, concurrency, and fault tolerance simultaneously."
+      },
+      {
+        "question": "Which algorithm is used for leader election in distributed systems?",
+        "options": ["Bully algorithm", "Dijkstra algorithm", "Bellman-Ford", "Lamport clock"],
+        "answer": "Bully algorithm",
+        "explanation": "Bully algorithm selects a new leader node when the current leader fails."
+      }
+    ],
+    "hard": [
+      {
+        "question": "Which problem arises when multiple processes wait indefinitely for resources in distributed systems?",
+        "options": ["Deadlock", "Starvation", "Livelock", "Race condition"],
+        "answer": "Deadlock",
+        "explanation": "Deadlock occurs when processes wait indefinitely for resources held by each other."
+      },
+      {
+        "question": "Which algorithm ensures total ordering of events in distributed systems?",
+        "options": ["Lamport's logical clock", "Vector clock", "Ricart-Agrawala", "Bully algorithm"],
+        "answer": "Lamport's logical clock",
+        "explanation": "Lamport's clock assigns timestamps to events ensuring a consistent total order."
+      },
+      {
+        "question": "Which type of distributed system tolerates arbitrary faults including malicious behavior?",
+        "options": ["Byzantine fault tolerant", "Fail-stop", "Crash fault tolerant", "Hybrid"],
+        "answer": "Byzantine fault tolerant",
+        "explanation": "Byzantine fault tolerance allows the system to handle arbitrary or malicious faults."
+      }
+    ]
+  },
+  "AE": {
+    "medium": [
+      {
+        "question": "Which is a feature of perfect competition?",
+        "options": ["Many sellers", "Price maker", "High barriers", "Single seller"],
+        "answer": "Many sellers",
+        "explanation": "Perfect competition has many sellers producing homogeneous products."
+      },
+      {
+        "question": "What happens when demand increases and supply is constant?",
+        "options": ["Price rises", "Price falls", "Quantity falls", "No change"],
+        "answer": "Price rises",
+        "explanation": "Increased demand with limited supply pushes prices up."
+      }
+    ],
+    "hard": [
+      {
+        "question": "In monopoly, marginal revenue is:",
+        "options": ["Less than price", "Equal to price", "Greater than price", "Zero"],
+        "answer": "Less than price",
+        "explanation": "In monopoly, the MR curve lies below the demand curve as the firm must lower price to sell more."
+      },
+      {
+        "question": "Which policy is used to control inflation?",
+        "options": ["Monetary policy", "Fiscal policy", "Trade policy", "Industrial policy"],
+        "answer": "Monetary policy",
+        "explanation": "Monetary policy adjusts money supply and interest rates to control inflation."
+      }
+    ]
+  }
+}

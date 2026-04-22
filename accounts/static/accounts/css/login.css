@@ -1,0 +1,113 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #FFB75E, #ED8F03); /* warm gradient for login */
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-container {
+    background-color: #fff;
+    padding: 40px 30px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    width: 360px;
+    text-align: center;
+}
+
+.login-container h2 {
+    margin-bottom: 25px;
+    color: #333;
+}
+
+.form-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.input-label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: #333;
+}
+
+.input-wrapper {
+    position: relative;
+}
+
+input[type="text"],
+input[type="password"] {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: all 0.3s;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus {
+    border-color: #ED8F03;
+    box-shadow: 0 0 5px rgba(237, 143, 3, 0.3);
+    outline: none;
+}
+
+.field-message.floating {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    padding: 5px 10px;
+    margin-top: 4px;
+    font-size: 13px;
+    border-radius: 5px;
+    background-color: #ffdddd;
+    color: #d8000c;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    opacity: 0.95;
+}
+
+.btn-login {
+    width: 100%;
+    padding: 12px;
+    background-color: #ED8F03;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-login:hover {
+    background-color: #d77d00;
+}
+
+.login-container p {
+    margin-top: 20px;
+    font-size: 14px;
+    color: #555;
+}
+
+.login-container a {
+    color: #ED8F03;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.login-container a:hover {
+    text-decoration: underline;
+}
+
+.message {
+    transition: all 0.5s ease;
+}

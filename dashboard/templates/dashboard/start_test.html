@@ -1,0 +1,60 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Subject | Lumino</title>
+    <link rel="stylesheet" href="{% static 'dashboard/css/start_test.css' %}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="container">
+    <img src="{% static 'dashboard/images/fourth.png' %}" alt="Books" class="book-image">
+
+    <div class="header">
+        <h1>Let’s Dive Into Knowledge!</h1>
+        <p>Pick a subject and discover something new today!</p>
+    </div>
+
+    <div class="subject-grid">
+
+        <a href="{% url 'quiz:quiz_page' 'MP' %}" class="card">
+            <div class="icon">MP</div>
+            <h3>Mobile Programming</h3>
+            <p>Start your coding journey!</p>
+        </a>
+
+        <a href="{% url 'quiz:quiz_page' 'NP' %}" class="card">
+            <div class="icon">NP</div>
+            <h3>Network Programming</h3>
+            <p>Explore networks and protocols!</p>
+        </a>
+
+        <a href="{% url 'quiz:quiz_page' 'AJP' %}" class="card">
+            <div class="icon">AJP</div>
+            <h3>Advanced Java Programming</h3>
+            <p>Level up your Java skills!</p>
+        </a>
+
+        <a href="{% url 'quiz:quiz_page' 'DS' %}" class="card">
+            <div class="icon">DS</div>
+            <h3>Distributed System</h3>
+            <p>Understand large scale systems!</p>
+        </a>
+
+        <a href="{% url 'quiz:quiz_page' 'AE' %}" class="card">
+            <div class="icon">AE</div>
+            <h3>Applied Economics</h3>
+            <p>Learn economics in action!</p>
+        </a>
+
+    </div>
+
+
+</div>
+
+</body>
+</html>

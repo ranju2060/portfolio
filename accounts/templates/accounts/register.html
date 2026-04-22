@@ -1,0 +1,79 @@
+{% load static %}
+{% load crispy_forms_tags %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register</title>
+    <link rel="stylesheet" href="{% static 'accounts/css/register.css' %}">
+</head>
+<body>
+    <div class="register-container">
+        <h2>Create Account</h2>
+
+        <form method="POST" autocomplete="off">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label class="input-label">{{ form.username.label_tag }}</label>
+                <div class="input-wrapper">
+                    {{ form.username }}
+                    {% if form.username.errors %}
+                        <div class="field-message floating error">
+                            {{ form.username.errors|striptags }}
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="input-label">{{ form.password1.label_tag }}</label>
+                <div class="input-wrapper">
+                    {{ form.password1 }}
+                    {% if form.password1.errors %}
+                        <div class="field-message floating error">
+                            {{ form.password1.errors|striptags }}
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="input-label">{{ form.password2.label_tag }}</label>
+                <div class="input-wrapper">
+                    {{ form.password2 }}
+                    {% if form.password2.errors %}
+                        <div class="field-message floating error">
+                            {{ form.password2.errors|striptags }}
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="field-message floating {{ message.tags }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <button type="submit" class="btn-register">Register</button>
+        </form>
+
+        <p>Already have an account? <a href="{% url 'login' %}">Login</a></p>
+    </div>
+
+    <script>
+    setTimeout(() => {
+        const messages = document.querySelectorAll('.field-message.floating');
+        messages.forEach(msg => {
+            msg.style.transition = 'all 0.5s';
+            msg.style.opacity = '0';
+            msg.style.transform = 'translateY(-10px)';
+            setTimeout(() => msg.remove(), 500);
+        });
+    }, 2000);
+</script>
+
+</body>
+</html>

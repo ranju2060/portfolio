@@ -1,0 +1,245 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Progress</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+    font-family:'Baloo 2',cursive;
+    margin:0;
+    background:linear-gradient(135deg,#89f7fe,#66a6ff);
+    min-height:100vh;
+}
+.logout-container{
+    display:flex;
+    justify-content:space-between;
+    padding:20px 50px;
+    background:rgba(255,255,255,0.3);
+    backdrop-filter:blur(10px);
+    font-weight:600;
+}
+.progress-container{
+    width:95%;
+    max-width:1000px;
+    margin:60px auto;
+    padding:40px;
+    border-radius:25px;
+    background:rgba(255,255,255,0.25);
+    backdrop-filter:blur(15px);
+    box-shadow:0 15px 40px rgba(0,0,0,0.2);
+    text-align:center;
+}
+h1{
+    font-size:2.5rem;
+    margin-bottom:10px;
+    color:#ff6f61;
+}
+h2.subject-name{
+    font-size:1.5rem;
+    margin-bottom:30px;
+    color:#444;
+}
+.compare-container{
+    display:flex;
+    flex-wrap:wrap;
+    gap:30px;
+    justify-content:center;
+}
+.progress-section{
+    flex:1;
+    min-width:300px;
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.15);
+    display:none;
+}
+.progress-section h2{
+    text-align:center;
+    margin-bottom:20px;
+}
+.progress-bar-container{
+    margin:20px 0;
+    display:none;
+}
+.progress-label{
+    font-weight:600;
+    margin-bottom:6px;
+}
+.progress-bar{
+    width:100%;
+    height:30px;
+    background:#eee;
+    border-radius:20px;
+    overflow:hidden;
+}
+.progress-fill{
+    height:100%;
+    display:flex;
+    align-items:center;
+    justify-content:flex-end;
+    padding-right:10px;
+    font-weight:700;
+    color:white;
+    transition:width 1s;
+}
+.easy{background:linear-gradient(90deg,#00c853,#69f0ae)}
+.medium{background:linear-gradient(90deg,#ff9100,#ffd54f);color:#333}
+.hard{background:linear-gradient(90deg,#ff1744,#ff8a80)}
+.advice{
+    margin-top:30px;
+    padding:20px;
+    background:white;
+    border-radius:15px;
+    font-size:1.1rem;
+    box-shadow:0 5px 15px rgba(0,0,0,0.15);
+}
+</style>
+</head>
+
+<body>
+
+<div class="logout-container">
+<span>Hi {{ request.user.username }}, Ready to improve today?</span>
+</div>
+
+<div class="progress-container">
+
+<h1>Your Progress</h1>
+<h2 class="subject-name" id="subject-name"></h2>
+
+<div class="compare-container">
+
+<!-- ORIGINAL -->
+<div class="progress-section" id="original-section">
+<h2>Original Attempt</h2>
+
+<div class="progress-bar-container" id="orig-easy-container">
+<div class="progress-label">Easy</div>
+<div class="progress-bar">
+<div id="orig-easy" class="progress-fill easy">0%</div>
+</div>
+</div>
+
+<div class="progress-bar-container" id="orig-medium-container">
+<div class="progress-label">Medium</div>
+<div class="progress-bar">
+<div id="orig-medium" class="progress-fill medium">0%</div>
+</div>
+</div>
+
+<div class="progress-bar-container" id="orig-hard-container">
+<div class="progress-label">Hard</div>
+<div class="progress-bar">
+<div id="orig-hard" class="progress-fill hard">0%</div>
+</div>
+</div>
+</div>
+
+<!-- RETRY -->
+<div class="progress-section" id="retry-section">
+<h2>Retry Attempt</h2>
+
+<div class="progress-bar-container" id="retry-easy-container">
+<div class="progress-label">Easy</div>
+<div class="progress-bar">
+<div id="retry-easy" class="progress-fill easy">0%</div>
+</div>
+</div>
+
+<div class="progress-bar-container" id="retry-medium-container">
+<div class="progress-label">Medium</div>
+<div class="progress-bar">
+<div id="retry-medium" class="progress-fill medium">0%</div>
+</div>
+</div>
+
+<div class="progress-bar-container" id="retry-hard-container">
+<div class="progress-label">Hard</div>
+<div class="progress-bar">
+<div id="retry-hard" class="progress-fill hard">0%</div>
+</div>
+</div>
+</div>
+
+</div>
+
+<div class="advice" id="advice-text"></div>
+</div>
+
+<script>
+async function loadProgress(){
+    const res = await fetch("{% url 'progress_api' %}");
+    const data = await res.json();
+
+    const orig = data.original || {};
+    const retry = data.retry || {};
+    const subject = data.subject || "";
+
+    document.getElementById("subject-name").textContent = subject ? `Subject: ${subject}` : "";
+
+    const origSection = document.getElementById("original-section");
+    const retrySection = document.getElementById("retry-section");
+
+    if(Object.keys(orig).length === 0 && Object.keys(retry).length === 0){
+        document.getElementById("advice-text").textContent =
+        "You haven't attempted any quiz yet.";
+        return;
+    }
+
+    if(Object.keys(orig).length > 0){
+        origSection.style.display="block";
+        Object.keys(orig).forEach(level=>{
+            const container=document.getElementById(`orig-${level}-container`);
+            if(container){
+                container.style.display="block";
+                setBar(`orig-${level}`,orig[level]);
+            }
+        });
+    }
+
+    if(Object.keys(retry).length > 0 && Object.values(retry).some(v => v > 0)){
+        retrySection.style.display="block";
+        Object.keys(retry).forEach(level=>{
+            const container=document.getElementById(`retry-${level}-container`);
+            if(container && retry[level] > 0){
+                container.style.display="block";
+                setBar(`retry-${level}`,retry[level]);
+            }
+        });
+    }
+
+    generateAdvice(orig,retry);
+}
+
+function setBar(id,val){
+    const el=document.getElementById(id);
+    if(!el) return;
+    setTimeout(()=>{
+        el.style.width=val+"%";
+        el.textContent=val+"%";
+    },300);
+}
+
+function generateAdvice(orig,retry){
+    let msg="";
+    if(Object.keys(retry).length>0 && Object.values(retry).some(v=>v>0)){
+        msg="Great improvement after retry! Keep practicing.";
+    } else if(Object.keys(orig).length>0){
+        msg="Good start! Try harder questions next.";
+    } else {
+        msg="You haven't attempted any quiz yet.";
+    }
+    document.getElementById("advice-text").textContent=msg;
+}
+
+window.onload = loadProgress;
+</script>
+
+</body>
+</html>

@@ -1,0 +1,195 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="csrf-token" content="{{ csrf_token }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ subject }} Quiz</title>
+</head>
+<body style="font-family: 'Poppins', sans-serif; background: linear-gradient(135deg, #ffecd2, #fcb69f); display:flex; justify-content:center; align-items:center; flex-direction:column; margin:0; color:#333; min-height: 100vh;">
+
+<div class="quiz-container" style="position:relative; background: rgba(255, 255, 255, 0.95); padding: 30px 40px; border-radius: 20px; box-shadow: 0 8px 20px rgba(0,0,0,0.2); text-align: center; width: 90%; max-width: 500px; animation: fadeIn 0.8s ease-out;">
+
+    <h2 id="level" style="font-size:1.3rem; color:#ff6f61; font-weight:600; margin-bottom:10px;">Loading level...</h2>
+    <p id="question" style="font-size:1.2rem; margin-bottom:20px; min-height:50px; color:#555;">Loading question...</p>
+
+    <div id="box"></div>
+    <p id="explanation" style="margin-top:15px; color:#27ae60; font-weight:500; display:none;"></p>
+
+    <button id="next-btn" style="display:none; margin-top:20px; padding:12px 25px; font-size:1rem; font-weight:600; border:none; border-radius:15px; background-color:#ff8a65; color:white; cursor:pointer; transition: all 0.3s ease;" onclick="nextQuestion()">Next</button>
+    <button id="finish-btn" style="display:none; margin-top:10px; padding:12px 25px; border:none; border-radius:15px; background:#333; color:white; cursor:pointer;" onclick="showResults()">Finish</button>
+
+</div>
+
+<div id="results-container" style="display:none; margin-top:20px; width:90%; max-width:500px; overflow:auto;"></div>
+
+<script>
+let subject = "{{ subject|escapejs }}";
+let selectedAnswer = null;
+let attempts = [];
+let currentQuestion = {};
+const csrftoken = document.querySelector('[name=csrf-token]').content;
+
+async function startQuiz() {
+    try {
+        await fetch(`/quiz/api/start/${subject}/`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "X-CSRFToken": csrftoken }
+        });
+        loadQuestion();
+    } catch (error) {
+        document.getElementById("question").innerText = "Failed to start quiz!";
+        console.error(error);
+    }
+}
+
+async function loadQuestion() {
+    selectedAnswer = null;
+    const nextBtn = document.getElementById("next-btn");
+    const explanationP = document.getElementById("explanation");
+    explanationP.style.display = "none";
+    nextBtn.style.display = "none";
+
+    try {
+        let res = await fetch(`/quiz/api/question/${subject}/`);
+        if (!res.ok) return showFinishState();
+
+        let data = await res.json();
+        if (!data || !data.question) return showFinishState();
+
+        currentQuestion = { question: data.question, options: data.options, correct: data.correct };
+
+        document.getElementById("level").innerText = `Level: ${data.difficulty}`;
+        document.getElementById("question").innerText = data.question;
+
+        let html = '';
+        data.options.forEach(o => {
+            html += `<button 
+                style="display:block; width:100%; margin:10px 0; padding:12px 20px; border:2px solid #ddd; border-radius:12px; background:white; color:#333; font-size:1rem; font-weight:500; cursor:pointer; transition: all 0.3s ease;"
+                onclick="selectAnswer('${o}', this)"
+            >${o}</button>`;
+        });
+
+        document.getElementById("box").innerHTML = html;
+
+        nextBtn.onmouseover = () => { nextBtn.style.backgroundColor = '#ff7043'; nextBtn.style.transform='scale(1.05)'; }
+        nextBtn.onmouseout = () => { nextBtn.style.backgroundColor = '#ff8a65'; nextBtn.style.transform='scale(1)'; }
+
+    } catch (e) {
+        document.getElementById("question").innerText = "Failed to load question!";
+        console.error(e);
+    }
+}
+
+function showFinishState() {
+    document.getElementById("level").innerText = "Quiz Finished!";
+    document.getElementById("question").innerText = "You completed the quiz.";
+    document.getElementById("box").innerHTML = "";
+    document.getElementById("next-btn").style.display = "none";
+    document.getElementById("finish-btn").style.display = "block";
+}
+
+function selectAnswer(ans, btn) {
+    selectedAnswer = ans;
+    document.querySelectorAll("#box button").forEach(b => { b.style.backgroundColor = "white"; b.style.color = "#333"; b.style.borderColor = "#ddd"; });
+    btn.style.backgroundColor = "#4CAF50";
+    btn.style.color = "white";
+    btn.style.borderColor = "#4CAF50";
+    document.getElementById("next-btn").style.display = "block";
+}
+
+async function nextQuestion() {
+    if (!selectedAnswer) return;
+    const explanationP = document.getElementById("explanation");
+    explanationP.style.display = "none";
+
+    try {
+        let res = await fetch("/quiz/api/answer/", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "X-CSRFToken": csrftoken },
+            body: JSON.stringify({ answer: selectedAnswer })
+        });
+
+        let data = await res.json();
+
+        attempts.push({
+            question: currentQuestion.question,
+            options: currentQuestion.options,
+            selected: selectedAnswer,
+            correct: currentQuestion.correct,
+            is_correct: data.is_correct,
+            explanation: data.explanation
+        });
+
+        if (data.explanation) {
+            explanationP.innerText = `Explanation: ${data.explanation}`;
+            explanationP.style.display = "block";
+            explanationP.style.color = "#27ae60"; // green
+        }
+
+        loadQuestion();
+
+    } catch (e) {
+        document.getElementById("question").innerText = "Failed to submit answer!";
+        console.error(e);
+    }
+}
+
+function showResults() {
+    document.querySelector(".quiz-container").style.display = "none";
+    const resultsContainer = document.getElementById("results-container");
+    resultsContainer.style.display = "block";
+
+    let html = '<h2 style="text-align:center; color:#ff6f61;">Quiz Results</h2>';
+
+    attempts.forEach((q, index) => {
+        html += `<div style="margin-bottom:15px; padding:15px; border-radius:12px; background:#f5f5f5; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+                    <p style="margin:0; font-weight:600;">Q${index + 1}: ${q.question}</p>`;
+        q.options.forEach(opt => {
+            let bgColor = "#fff";
+            let textColor = "#333";
+
+            if (opt === q.selected && q.is_correct) bgColor = "#4CAF50";
+            else if (opt === q.selected && !q.is_correct) bgColor = "#f44336";
+            else if (opt === q.correct) bgColor = "#4CAF50";
+
+            html += `<p style="margin:5px 0; padding:8px 12px; border-radius:8px; background:${bgColor}; color:${textColor}; border:1px solid #ddd; font-weight:500;">
+                        ${opt}
+                     </p>`;
+        });
+
+        if (q.explanation) {
+            html += `<p style="margin-top:5px; color:#27ae60; font-weight:500;">Explanation: ${q.explanation}</p>`;
+        }
+
+        html += `</div>`;
+    });
+
+    html += `<div style="text-align:center; margin-top:20px;">
+                <a href="{% url 'quiz:retry' subject=subject %}" 
+                   style="display:inline-block; padding:12px 25px; border-radius:15px; background:#4CAF50; color:white; text-decoration:none; font-weight:600; margin-right:10px; transition: all 0.3s ease;"
+                   onmouseover="this.style.background='#45a049'; this.style.transform='scale(1.05)';"
+                   onmouseout="this.style.background='#4CAF50'; this.style.transform='scale(1)';"
+                >Retry Quiz</a>
+
+                <a href="{% url 'dashboard' %}" 
+                   style="display:inline-block; padding:12px 25px; border-radius:15px; background:#ff8a65; color:white; text-decoration:none; font-weight:600; transition: all 0.3s ease;"
+                   onmouseover="this.style.background='#ff7043'; this.style.transform='scale(1.05)';"
+                   onmouseout="this.style.background='#ff8a65'; this.style.transform='scale(1)';"
+                >Back to Dashboard</a>
+             </div>`;
+
+    resultsContainer.innerHTML = html;
+    resultsContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+startQuiz();
+</script>
+
+<style>
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px);}
+    to { opacity: 1; transform: translateY(0);}
+}
+</style>

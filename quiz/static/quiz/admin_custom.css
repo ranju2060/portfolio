@@ -1,0 +1,25 @@
+/* Change top header background */
+#header {
+    background-color: #ff8a65 !important;  /* orange-ish */
+}
+
+/* Change site name color */
+#header h1 a {
+    color: white !important;
+}
+
+/* Change sidebar background */
+#user-tools {
+    background-color: #ff7043 !important;
+    color: white !important;
+}
+
+/* Change link hover color in sidebar */
+#user-tools a:hover {
+    color: #ffe0b2 !important;
+}
+
+/* Add subtle background to main content */
+#content {
+    background-color: #fff3e0 !important;
+}

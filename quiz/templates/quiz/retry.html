@@ -1,0 +1,197 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="csrf-token" content="{{ csrf_token }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ subject }} Retry Quiz</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body style="font-family: 'Poppins', sans-serif; background: linear-gradient(135deg, #ffecd2, #fcb69f); display:flex; justify-content:center; align-items:center; flex-direction:column; margin:0; color:#333; min-height: 100vh;">
+
+<div class="quiz-container" style="background:white; padding:30px 25px; border-radius:25px; width:90%; max-width:550px; text-align:center; box-shadow: 0 10px 30px rgba(0,0,0,0.15); transition: all 0.3s ease; transform: translateY(0);">
+    <h2 id="level" style="color:#ff6f61; font-weight:700; margin-bottom:15px; font-size:1.5rem;">Loading level...</h2>
+    <p id="question" style="min-height:60px; font-weight:500; font-size:1.2rem; color:#333; margin-bottom:20px;"></p>
+    <div id="box"></div>
+    <p id="explanation" style="display:none; color:#27ae60; font-weight:500; margin-top:15px;"></p>
+
+    <button id="next-btn" style="display:none; margin-top:20px; padding:12px 30px; font-weight:600; border:none; border-radius:25px; background:linear-gradient(90deg, #ff8a65, #ff6f61); color:white; cursor:pointer; font-size:1rem; box-shadow:0 5px 15px rgba(0,0,0,0.2); transition: all 0.3s ease;" onclick="nextQuestion()">Next</button>
+    <button id="finish-btn" style="display:none; margin-top:15px; padding:12px 30px; font-weight:600; border:none; border-radius:25px; background:#333; color:white; cursor:pointer; font-size:1rem; box-shadow:0 5px 15px rgba(0,0,0,0.2); transition: all 0.3s ease;" onclick="showResults()">Finish</button>
+</div>
+
+<div id="results-container" style="display:none; width:90%; max-width:550px; margin-top:25px; overflow:auto;"></div>
+
+<script>
+let subject = "{{ subject }}";
+let csrftoken = document.querySelector('[name=csrf-token]').content;
+let currentQuestion = {};
+let selectedAnswer = null;
+let attempts = [];
+
+async function startRetryQuiz() {
+    try {
+        const res = await fetch(`/quiz/api/retry/${subject}/`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "X-CSRFToken": csrftoken }
+        });
+        if (!res.ok) {
+            const err = await res.json();
+            document.getElementById("question").innerText = "Failed to start retry quiz: " + (err.error || "Unknown error");
+            return;
+        }
+        await loadQuestion();  // load first question
+    } catch (e) {
+        document.getElementById("question").innerText = "Error starting retry quiz!";
+        console.error(e);
+    }
+}
+
+// ---------------------------
+// Load Question
+// ---------------------------
+async function loadQuestion() {
+    selectedAnswer = null;
+    document.getElementById("next-btn").style.display = "none";
+    const explanationP = document.getElementById("explanation");
+    explanationP.style.display = "none";
+
+    try {
+        const res = await fetch(`/quiz/api/question/${subject}/`);
+        if (!res.ok) {
+            document.getElementById("question").innerText = "No more questions!";
+            return;
+        }
+
+        const data = await res.json();
+        if (data.finished) {
+            showResults();
+            return;
+        }
+
+        currentQuestion = { 
+            question: data.question, 
+            options: data.options,
+            correct: data.correct
+        };
+        document.getElementById("level").innerText = `Level: ${data.difficulty}`;
+        document.getElementById("question").innerText = data.question;
+
+        let html = '';
+        data.options.forEach(opt => {
+            html += `<button 
+                        style="display:block; width:100%; margin:10px 0; padding:12px 20px; border:2px solid #ddd; border-radius:20px; background:white; color:#333; font-size:1rem; font-weight:500; cursor:pointer; box-shadow:0 3px 8px rgba(0,0,0,0.1); transition: all 0.3s ease;"
+                        onclick="selectAnswer(\`${opt}\`, this)"
+                        onmouseover="this.style.transform='scale(1.03)'; this.style.boxShadow='0 5px 15px rgba(0,0,0,0.2)';"
+                        onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='0 3px 8px rgba(0,0,0,0.1)';"
+                    >${opt}</button>`;
+        });
+        document.getElementById("box").innerHTML = html;
+
+    } catch (e) {
+        document.getElementById("question").innerText = "Error loading question!";
+        console.error(e);
+    }
+}
+
+// ---------------------------
+// Select Answer
+// ---------------------------
+function selectAnswer(ans, btn) {
+    selectedAnswer = ans;
+    document.querySelectorAll("#box button").forEach(b => {
+        b.style.backgroundColor = "white";
+        b.style.color = "#333";
+        b.style.borderColor = "#ddd";
+    });
+    btn.style.backgroundColor = "#4CAF50";
+    btn.style.color = "white";
+    btn.style.borderColor = "#4CAF50";
+    document.getElementById("next-btn").style.display = "block";
+}
+
+// ---------------------------
+// Submit Answer
+// ---------------------------
+async function nextQuestion() {
+    if (!selectedAnswer) return;
+
+    const res = await fetch("/quiz/api/answer/", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-CSRFToken": csrftoken },
+        body: JSON.stringify({ answer: selectedAnswer })
+    });
+    const data = await res.json();
+
+    if (data.explanation) {
+        const exp = document.getElementById("explanation");
+        exp.innerText = "Explanation: " + data.explanation;
+        exp.style.display = "block";
+    }
+
+    attempts.push({
+        question: currentQuestion.question,
+        options: currentQuestion.options,
+        selected: selectedAnswer,
+        correct: currentQuestion.correct,
+        is_correct: data.is_correct,
+        explanation: data.explanation
+    });
+
+    await loadQuestion();
+}
+
+// ---------------------------
+// Show Results
+// ---------------------------
+function showResults() {
+    document.querySelector(".quiz-container").style.display = "none";
+    const container = document.getElementById("results-container");
+    container.style.display = "block";
+
+    let html = `<h2 style="text-align:center; color:#ff6f61; margin-bottom:20px;">Retry Quiz Results</h2>`;
+
+    attempts.forEach((q, i) => {
+        html += `<div style="margin-bottom:20px; padding:15px; border-radius:20px; background:#fdfdfd; box-shadow:0 5px 15px rgba(0,0,0,0.1);">
+                    <p style="margin:0 0 10px 0; font-weight:600;">Q${i+1}: ${q.question}</p>
+                    <div>`;
+
+        q.options.forEach(opt => {
+            let bg = "#fff"; 
+            let color = "#333";
+
+            // Green for correct answer
+            if (opt.trim() === (q.correct || "").trim()) {
+                bg = "#4CAF50";
+                color = "#fff";
+            }
+
+            // Red for user's wrong answer
+            if (opt.trim() === (q.selected || "").trim() && !q.is_correct) {
+                bg = "#f44336";
+                color = "#fff";
+            }
+
+            html += `<p style="margin:5px 0; padding:8px 12px; border-radius:12px; background:${bg}; color:${color}; font-weight:500;">${opt}</p>`;
+        });
+
+        if (q.explanation) {
+            html += `<p style="margin-top:8px; color:#27ae60; font-weight:500;">Explanation: ${q.explanation}</p>`;
+        }
+
+        html += `</div></div>`;
+    });
+
+    html += `<div style="text-align:center; margin-top:25px;">
+                <a href="/dashboard/" style="display:inline-block; padding:12px 25px; border-radius:25px; background:#ff8a65; color:white; font-weight:600; text-decoration:none; transition:0.3s;"
+                   onmouseover="this.style.background='#ff7043';" onmouseout="this.style.background='#ff8a65';">Back to Dashboard</a>
+             </div>`;
+
+    container.innerHTML = html;
+}
+
+// Auto-start quiz
+startRetryQuiz();
+</script>
+</body>
+</html>

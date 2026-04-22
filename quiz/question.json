@@ -1,0 +1,192 @@
+{
+  "MP": {
+    "easy": [
+      {
+        "question": "What is Java?",
+        "options": ["Language", "OS"],
+        "answer": "Language",
+        "explanation": "Correct answer is Language because Java is a high-level programming language used to build applications, not an operating system."
+      }
+    ],
+    "medium": [
+      {
+        "question": "Which one is not nickname of version of android?",
+        "options": ["Cupcake", "Gingerbreads", "Honeycomb","Muffin"],
+        "answer": "Muffin",
+        "explanation": "Correct answer is Muffin because Android versions have dessert names like Cupcake, Gingerbread, Honeycomb, and Muffin was never an Android version."
+      },
+      {
+        "question": "What is the keyword used to declare a constant in swift?",
+        "options": ["Var","const","let","static"],
+        "answer": "let",
+        "explanation": "Correct answer is let because in Swift, 'let' declares a constant whose value cannot be changed."
+      }
+    ],
+    "hard": [
+      {
+        "question": "Which class is used for handling API responses in Volley?",
+        "options": ["Response","RequestQueue","JsonObjectRequest","ResponseListener"],
+        "answer": "ResponseListener",
+        "explanation": "Correct answer is ResponseListener because it handles the asynchronous response from API requests in Volley."
+      },
+      {
+        "question":"Which permission must be declared in the Android manifest to access the device's location?",
+        "options":["android.permission.ACCESS_COARSE_LOCATION","android.permission.CALL_PHONE","android.permission.INTERNET","android.permission.ACCESS_FINE_LOCATION"],
+        "answer":"android.permission.ACCESS_FINE_LOCATION",
+        "explanation": "Correct answer is android.permission.ACCESS_FINE_LOCATION because it allows apps to access precise device location via GPS."
+      }
+    ]
+  },
+  "NP": {
+    "easy": [
+      {
+        "question": "What does TCP stand for?",
+        "options": ["Transmission Control Protocol", "Time Control Protocol"],
+        "answer": "Transmission Control Protocol",
+        "explanation": "Correct answer is Transmission Control Protocol because TCP is a standard network protocol that provides reliable, ordered, and error-checked delivery of data."
+      }
+    ],
+    "medium": [
+      {
+        "question":"What is the size of port address to create sockets in java network programming?",
+        "options":["16bits","32bits","8bits","128bits"],
+        "answer":"16bits",
+        "explanation":"Correct answer is 16bits because port addresses in TCP/UDP are 16 bits long, allowing 0-65535 valid port numbers."
+      },
+      {
+        "question":"Which class implements a connectionless packet delivery service?",
+        "options":["ServerSocket","InetAddress","DatagramPacket","DatagramSocket"],
+        "answer":"DatagramSocket",
+        "explanation":"Correct answer is DatagramSocket because it provides a connectionless UDP packet delivery mechanism."
+      }
+    ],
+    "hard": [
+      {
+        "question":"Which of these method of MimeHeader is used to return the string equivalent of the value stores on MimeHeader?",
+        "options":["string()","convertString()","toString()","getString()"],
+        "answer":"toString()",
+        "explanation":"Correct answer is toString() because it converts the MimeHeader value into a readable String format."
+      },
+      {
+        "question":"Which of the following method isn't used for choosing the cipher suites using SocketFactory?",
+        "options":["getSupportedCipherSuits()","getEnabledCipherSuits()","setSupportedCipherSuit()","setEnabledCipherSuits()"],
+        "answer":"setSupportedCipherSuit()",
+        "explanation":"Correct answer is setSupportedCipherSuit() because SocketFactory does not have this method; correct methods are for getting or enabling cipher suites."
+      }
+    ]
+  },
+  "AJP": {
+    "easy": [
+      {
+        "question":"...is a layout manager which places GUI components from left to right using the preferred component sizes until no space in the container is available.",
+        "options":["Grid Layout","Bag Layout","Border Layout","Flow Layout"],
+        "answer":"Flow Layout",
+        "explanation":"Correct answer is Flow Layout because it arranges components sequentially from left to right, wrapping to the next line if needed."
+      }
+    ],
+    "medium": [
+      {
+        "question":"The method.... returns a reference to the component object that generated the event.",
+        "options":["getSource()","getAction()","getActionCommand()","getEvent()"],
+        "answer":"getSource()",
+        "explanation":"Correct answer is getSource() because it returns the object that triggered the event, e.g., a button or checkbox."
+      },
+      {
+        "question":"A....is a connected RowSet and its object are scrollable and updatable by default.",
+        "options":["CachedRowSet","JDBCRowSet","WebRowSet","FilteredRowSet"],
+        "answer":"JDBCRowSet",
+        "explanation":"Correct answer is JDBCRowSet because it is connected, scrollable, and updatable by default."
+      }
+    ],
+    "hard": [
+      {
+        "question":"The syntax of the declaration tag in JSP is.........",
+        "options":["<%field or method declaration%>","<%=field or declaration method%>","<%!field or method declaration%>","<%#field or method declaration%>"],
+        "answer":"<%!field or method declaration%>",
+        "explanation":"Correct answer is <%!field or method declaration%> because it is used in JSP to declare fields or methods that are accessible to all JSP service methods."
+      },
+      {
+        "question":"What serves as a container for other components and is used to create customized panels for organizing and arranging those components?",
+        "options":["JPanel","JFrame","JCombo","JMenu"],
+        "answer":"JPanel",
+        "explanation":"Correct answer is JPanel because it is a lightweight container used to organize and group GUI components."
+      }
+    ]
+  },
+  "DS": {
+    "easy":[
+      {
+        "question":"In distributed system, each processor has its own.......",
+        "options":["Local Memory","Clock","Local memory and clock","Processor"],
+        "answer":"Local memory and clock",
+        "explanation":"Correct answer is Local memory and clock because each processor has its own local memory and clock for independent processing."
+      }
+    ],
+    "medium":[
+      {
+        "question":"Which of the following two operations are provided by the IPC facility?",
+        "options":["Write&delete message","Delete&receive message","Send&delete message","Receive&send message"],
+        "answer":"Receive&send message",
+        "explanation":"Correct answer is Receive&send message because inter-process communication allows processes to send and receive messages."
+      },
+      {
+        "question":"Which is also known as attribute-based name services?",
+        "options":["Domain services","Name services","Directory services","None of mentioned"],
+        "answer":"Directory services",
+        "explanation":"Correct answer is Directory services because they use attributes to provide structured access to resources."
+      }
+    ],
+    "hard":[
+      {
+        "question":"Which of the following attacks is a passive attack?",
+        "options":["masquerade","modification of message","Remote access and rapid scalability","Traffic analysis"],
+        "answer":"Traffic analysis",
+        "explanation":"Correct answer is Traffic analysis because it observes communication patterns without altering messages, hence passive."
+      },
+      {
+        "question":"Which of these mechanism is not capable of managing failures in a distributed system?",
+        "options":["coordinated checkpoints","Two phase commit","Independent check points","Message logging"],
+        "answer":"Two phase commit",
+        "explanation":"Correct answer is Two phase commit because it is for atomic transactions, not specifically for failure management."
+      }
+    ]
+  },
+  "AE": {
+    "easy":[
+      {
+        "question":"In microeconomics, we study..",
+        "options":["national income","individual prices","General Price Level","the economy as a whole"],
+        "answer":"individual prices",
+        "explanation":"Correct answer is individual prices because microeconomics focuses on individual units such as households, firms, and prices of goods."
+      }
+    ],
+    "medium":[
+      {
+        "question":"If the income classify of demand for a commodity is positive, then the commodity is called...",
+        "options":["inferior","neutral","normal","complementary"],
+        "answer":"normal",
+        "explanation":"Correct answer is normal because a normal good has positive income elasticity; demand increases as income rises."
+      },
+      {
+        "question":"In the cardinal utility analysis of consumer behaviors the saturation point is reached when TUx is..",
+        "options":["negative","positive","zero","maximum"],
+        "answer":"maximum",
+        "explanation":"Correct answer is maximum because total utility is maximized at the saturation point; consuming more does not increase satisfaction."
+      }
+    ],
+    "hard":[
+      {
+        "question":"The monetary policy are mainly related to...",
+        "options":["Managing taxes, public debt and public expenditure","Managing money supply, interest rate and public expenditure","Managing money supply, bank credit and interest rate","managing money supply, bank credit and public debt"],
+        "answer":"Managing money supply, bank credit and interest rate",
+        "explanation":"Correct answer is Managing money supply, bank credit and interest rate because monetary policy controls money supply, interest rates, and banking credit to influence economic activity."
+      },
+      {
+        "question":"Which of the following is the true measure to control the inflation?",
+        "options":["Expansion of output","Over valuation of domestic currency","Encouragement to saving","All of the above"],
+        "answer":"All of the above",
+        "explanation":"Correct answer is All of the above because inflation can be controlled through increasing supply, currency adjustments, and promoting saving."
+      }
+    ]
+  }
+}
